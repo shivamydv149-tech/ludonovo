@@ -642,7 +642,66 @@ route('POST', '/api/wallet/deposit-request', 'user', ({ user, body }) => {
   logAct(user.id, 'deposit_request', `${user.username} requested ${amount} demo coins`);
   return { ok: true };
 });
+route('POST', "/api/wallet/withdraw-request', 'user', ({ user, body }) => {
 
+const amount = int(body.amount, 'amount'); const upild = String(body.upild || ").trim(); if (amount < 10 || amount > 100000) throw bad('Enter an amount between 10 and 100000
+
+coins');
+
+if (!upild || !upild.includes('@')) throw bad('Enter a valid UPI ID');
+
+if (q("SELECT COUNT(*) c FROM
+
+withdraw_requests WHERE user_id=? AND status='pending"").get(user.id).c >= 3) {
+
+throw bad('You already have 3 pending withdraw requests');
+
+}
+
+const row = q('SELECT balance FROM users WHERE id=?').get(user.id);
+
+if (!row || row.balance < amount) throw
+
+bad('Insufficient balance');
+
+const newBalance = row.balance - amount;
+
+q('UPDATE users SET balance=? WHERE
+
+id=?').run(newBalance, user.id);
+
+q('INSERT INTO transactions(user_id,type,am
+
+ount,balance_after,note,created_at) VALUES (?,?,?,?,?,?)')
+  .run(user.id, 'withdraw_request', -amount, newBalance, `Withdraw to ${upild}',
+
+Date.now());
+
+q('INSERT INTO withdraw_requests(use
+
+r_id,amount,upi_id,created_at) VALUES (?,?,?,?)')
+
+.run(user.id, amount, upild, Date.now()); logAct(user.id, 'withdraw_request', '$ {user.username} requested withdraw of $ {amount} coins to ${upild}`);
+
+});
+route('GET', '/api/admin/qr', 'admin', () => {
+
+  const row = q("SELECT value FROM settings WHERE key = 'qr_code'").get();
+  return { qrCode: row ? row.value : null };
+});
+
+route('POST', '://api/admin/qr', 'admin', ({ body }) => {
+  const qrCode = String(body.qrCode || '').trim();
+  q("INSERT OR REPLACE INTO settings (key, value) VALUES ('qr_code', ?)").run(qrCode);
+  return { ok: true };
+});
+
+// --- user QR get
+route('GET', '/api/wallet/qr', 'user', () => {
+  const row = q("SELECT value FROM settings WHERE key = 'qr_code'").get();
+  return { qrCode: row ? row.value : null };
+});
+```—
 // ---- referral
 route('GET', '/api/referral', 'user', ({ user }) => ({
   code: user.referral_code,
