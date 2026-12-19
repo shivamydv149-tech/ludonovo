@@ -1,0 +1,17 @@
+<div id="wallet-screen">
+  <h3>Wallet</h3>
+  <p>Available Coins: <span id="balance">0</span></p>
+
+
+  <button id="add-coins-btn">+ Add Coins</button>
+
+  <button id="open-withdraw-btn">Withdraw</button>
+</div>
+
+<!-- Withdraw Modal -->
+<div id="withdraw-modal" style="display:none;">
+  <h3>Withdraw Coins</h3>
+  <input type="number" id="withdraw-amount" placeholder="Amount (10-50000)">
+  <input type="text" id="withdraw-upi" placeholder="UPI ID (e.g. user@upi)">
+  <button id="submit-withdraw">Submit</button>
+</div>
