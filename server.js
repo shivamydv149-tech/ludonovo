@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS deposit_requests(
   amount INTEGER NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending',
   created_at INTEGER NOT NULL, resolved_at INTEGER
-);
+);db.exec(CREATE TABLE IF NOT EXISTS withdraw_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users(id), amount INTEGER NOT NULL, upi_id TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created_at INTEGER NOT NULL, resolved at
 CREATE TABLE IF NOT EXISTS activity_log(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   actor_id INTEGER, action TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL
