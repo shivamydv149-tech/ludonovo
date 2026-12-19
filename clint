@@ -15,3 +15,31 @@
   <input type="text" id="withdraw-upi" placeholder="UPI ID (e.g. user@upi)">
   <button id="submit-withdraw">Submit</button>
 </div>
+<script>
+document.getElementById('open-withdraw-btn').addEventListener('click', () => {
+  document.getElementById('withdraw-modal').style.display = 'block';
+});
+
+document.getElementById('submit-withdraw').addEventListener('click', async () => {
+  const amount = document.getElementById('withdraw-amount').value;
+  const upiId = document.getElementById('withdraw-upi').value;
+
+  if (!amount || !upiId) {
+    alert('कृपया राशि और UPI आईडी भरें।');
+    return;
+  }
+
+  try {
+    const response = await fetch('/api/withdraw', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount, upiId })
+    });
+    const data = await response.json();
+    alert(data.message || 'विड्रॉल रिक्वेस्ट सबमिट हो गई है।');
+    document.getElementById('withdraw-modal').style.display = 'none';
+  } catch (error) {
+    alert('सर्वर से जुड़ने में समस्या आई।');
+  }
+});
+</script>
