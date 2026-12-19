@@ -1,0 +1,13 @@
+{
+  "name": "ludonova",
+  "version": "1.0.0",
+  "description": "LudoNova - multiplayer Ludo with virtual coins (zero npm dependencies)",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning test/e2e.js"
+  },
+  "license": "UNLICENSED"
+}
