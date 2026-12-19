@@ -646,7 +646,13 @@ route('POST', "/api/wallet/withdraw-request', 'user', ({ user, body }) => {
 
 const amount = int(body.amount, 'amount'); const upild = String(body.upild || ").trim(); if (amount < 10 || amount > 100000) throw bad('Enter an amount between 10 and 100000
 
-coins');
+coins');JL- F('POST',/api/wallet/withdraw-request',
+
+'user', ({ body, user }) => {
+
+const amount = int(body.amount); const upild = body.upild;
+
+if (amount < 50 || amount > 20000) throw new HttpError(409, "Deposit error: Enter an amount between 50 and 20000
 
 if (!upild || !upild.includes('@')) throw bad('Enter a valid UPI ID');
 
